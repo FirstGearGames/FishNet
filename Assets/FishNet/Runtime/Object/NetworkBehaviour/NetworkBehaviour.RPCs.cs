@@ -476,6 +476,16 @@ namespace FishNet.Object
         /// <summary>
         /// Adds excluded connections to ExcludedRpcConnections.
         /// </summary>
+        /// <summary>
+        /// The observers an unbuffered, unreliable ObserversRpc sent now would skip, for a caller that delivers the same
+        /// data another way (NetworkTransformFrames).
+        /// </summary>
+        internal HashSet<NetworkConnection> GetUnreliableObserversRpcExclusions()
+        {
+            SetNetworkConnectionCache(addClientHost: false, addOwner: false);
+            return _networkConnectionCache;
+        }
+
         private void SetNetworkConnectionCache(bool addClientHost, bool addOwner)
         {
             _networkConnectionCache.Clear();

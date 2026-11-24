@@ -1184,6 +1184,9 @@ namespace FishNet.Managing.Timing
             }
             else
             {
+                // This tick's NetworkTransform frames go into the bundles before they are sent.
+                if (NetworkManager.IsServerStarted)
+                    FishNet.Component.Transforming.NetworkTransformFrames.Flush(NetworkManager.TransportManager);
                 NetworkManager.TransportManager.IterateOutgoing(asServer: true);
                 NetworkManager.TransportManager.IterateOutgoing(asServer: false);
             }

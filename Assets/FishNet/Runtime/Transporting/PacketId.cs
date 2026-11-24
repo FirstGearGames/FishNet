@@ -34,6 +34,11 @@ namespace FishNet.Transporting
         UNUSED2 = 19,
         StateUpdate = 20,
         // Not used with network traffic statistics.
-        Version = 21
+        Version = 21,
+        /// <summary>
+        /// One tick's unreliable NetworkTransform updates for one observer. Sent only while
+        /// NetworkTransform.FrameObserverUpdates is true on the server; clients always read it.
+        /// </summary>
+        TransformFrame = 23
     }
 }

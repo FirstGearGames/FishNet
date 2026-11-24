@@ -561,6 +561,10 @@ namespace FishNet.Managing.Client
                             {
                                 Objects.ParseObserversRpc(reader, channel);
                             }
+                            else if (packetId == PacketId.TransformFrame)
+                            {
+                                FishNet.Component.Transforming.NetworkTransformFrames.Parse(reader, Objects);
+                            }
                             else if (packetId == PacketId.TargetRpc)
                             {
                                 Objects.ParseTargetRpc(reader, channel);
