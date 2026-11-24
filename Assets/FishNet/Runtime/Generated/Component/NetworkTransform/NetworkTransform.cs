@@ -1976,6 +1976,13 @@ namespace FishNet.Component.Transforming
         }
 
         /// <summary>
+        /// Smallest change of rotation, in degrees, that is sent; 0 sends any change. Like the position sensitivity it is
+        /// measured against the last rotation sent, so small turns add up and are sent once they reach it, and a settle
+        /// still sends the last rotation reliably. Only the sending side reads it.
+        /// </summary>
+        public static float RotationSensitivity = 0f;
+
+        /// <summary>
         /// Gets transform values that have changed against specified proprties.
         /// </summary>
         private ChangedDelta GetChanged(Vector3 lastPosition, Quaternion lastRotation, Vector3 lastScale, NetworkBehaviour lastParentBehaviour)
@@ -1997,7 +2004,7 @@ namespace FishNet.Component.Transforming
             if (_synchronizeRotation)
             {
                 Quaternion rotation = t.localRotation;
-                if (!rotation.Matches(lastRotation, true))
+                if (RotationSensitivity > 0f ? Quaternion.Angle(rotation, lastRotation) >= RotationSensitivity : !rotation.Matches(lastRotation, true))
                     changed |= ChangedDelta.Rotation;
             }
             
