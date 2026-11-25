@@ -756,6 +756,41 @@ namespace FishNet.Component.Transforming
         {
             ResetState();
             ChangeUpdateSubscription(subscribe: false);
+            // The slot no longer names this transform here.
+            if (_frameSlot >= 0)
+            {
+                NetworkTransformFrames.UnbindClientSlot(_frameSlot, this);
+                _frameSlot = -1;
+            }
+        }
+
+        /// <summary>On a client, the slot this transform's framed updates arrive under; -1 when none.</summary>
+        private int _frameSlot = -1;
+
+        /// <summary>
+        /// Writes the receiving observer's slot for this object (the object's first NetworkTransform only; 0 otherwise or
+        /// when slots are off), so its framed updates can name it in about one byte. See NetworkTransformFrames.
+        /// </summary>
+        public override void WritePayload(NetworkConnection connection, Writer writer)
+        {
+            base.WritePayload(connection, writer);
+            int slot = -1;
+            if (IsServerStarted && FrameObserverUpdates && connection != null && connection.IsValid && NetworkTransformFrames.FirstTransformOf(NetworkObject) == this)
+                slot = NetworkTransformFrames.AssignSlot(connection, ObjectId);
+            writer.WriteUnsignedPackedWhole((ulong)(slot + 1));
+        }
+
+        /// <summary>Reads the slot <see cref="WritePayload"/> wrote and, on a client, binds it to this transform.</summary>
+        public override void ReadPayload(NetworkConnection connection, Reader reader)
+        {
+            base.ReadPayload(connection, reader);
+            int slot = (int)reader.ReadUnsignedPackedWhole() - 1;
+            if (slot < 0 || IsServerStarted)
+                return;
+            if (_frameSlot >= 0)
+                NetworkTransformFrames.UnbindClientSlot(_frameSlot, this);
+            _frameSlot = slot;
+            NetworkTransformFrames.BindClientSlot(slot, this);
         }
 
         /// <summary>

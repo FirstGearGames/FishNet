@@ -208,6 +208,8 @@ namespace FishNet.Object
         internal void ClearObservers()
         {
             int startCount = Observers.Count;
+            // Every observer's frame slot for this object is freed.
+            FishNet.Component.Transforming.NetworkTransformFrames.ReleaseSlots(Observers, ObjectId);
 
             Observers.Clear();
 
@@ -256,6 +258,9 @@ namespace FishNet.Object
             int startCount = Observers.Count;
 
             bool removed = Observers.Remove(connection);
+            // The connection's frame slot for this object is freed.
+            if (removed)
+                FishNet.Component.Transforming.NetworkTransformFrames.ReleaseSlot(connection, ObjectId);
 
             //Like with clear, remove before calling ObserversActiveChange.
             RemoveObserverLevelOfDetail(connection);
