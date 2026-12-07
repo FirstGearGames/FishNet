@@ -138,7 +138,19 @@ namespace FishNet.Managing.Client
                  * objects the same which, with the same order. */
 
                 int written = _cachedObjects.Count;
-                for (int i = 0; i < written; i++)
+                /* Never insert ahead of a cached entry for the same object, such as its despawn;
+                 * the spawn must apply after it. */
+                int start = 0;
+                for (int i = written - 1; i >= 0; i--)
+                {
+                    if (_cachedObjects[i].ObjectId == objectId)
+                    {
+                        start = i + 1;
+                        break;
+                    }
+                }
+
+                for (int i = start; i < written; i++)
                 {
                     CachedNetworkObject item = _cachedObjects[i];
                     /* If item order is larger then that means
@@ -163,6 +175,21 @@ namespace FishNet.Managing.Client
             cnob.InitializeSpawn(manager, collectionId, objectId, initializeOrder, ownerId, ost, nobComponentId, parentObjectId, parentComponentId, prefabId, localPosition, localRotation, localScale, sceneId, sceneName, objectName, payload, rpcLinks, syncValues);
 
             ReadSpawningObjects.Add(objectId);
+        }
+
+        /// <summary>
+        /// Returns if the latest cached entry for objectId is a despawn.
+        /// </summary>
+        internal bool HasPendingDespawn(int objectId)
+        {
+            for (int i = _cachedObjects.Count - 1; i >= 0; i--)
+            {
+                CachedNetworkObject cnob = _cachedObjects[i];
+                if (cnob.ObjectId == objectId)
+                    return cnob.Action == CachedNetworkObject.ActionType.Despawn;
+            }
+
+            return false;
         }
 
         public void AddDespawn(int objectId, DespawnType despawnType)

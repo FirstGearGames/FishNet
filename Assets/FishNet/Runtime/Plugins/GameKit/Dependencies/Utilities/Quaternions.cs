@@ -58,5 +58,21 @@ namespace GameKit.Dependencies.Utilities
                 return Quaternion.Angle(a, b);
             }
         }
+
+        /// <summary>
+        /// Rotates a towards b by at most maxDegreesDelta.
+        /// </summary>
+        /// <remarks>Unlike Quaternion.RotateTowards this does not snap to b when less than about 0.16 degrees remain; Quaternion.Angle reports such angles as 0, which made slow rotations move in steps.</remarks>
+        public static Quaternion RotateTowardsPrecise(this Quaternion a, Quaternion b, float maxDegreesDelta)
+        {
+            Quaternion difference = Quaternion.Inverse(a) * b;
+            float vectorLength = Mathf.Sqrt(difference.x * difference.x + difference.y * difference.y + difference.z * difference.z);
+            float angle = 2f * Mathf.Atan2(vectorLength, Mathf.Abs(difference.w)) * Mathf.Rad2Deg;
+
+            if (angle <= maxDegreesDelta)
+                return b;
+
+            return Quaternion.SlerpUnclamped(a, b, maxDegreesDelta / angle);
+        }
     }
 }

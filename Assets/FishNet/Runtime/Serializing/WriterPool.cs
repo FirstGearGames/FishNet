@@ -88,11 +88,9 @@ namespace FishNet.Serializing
             Stack<PooledWriter> stack;
             PooledWriter result;
             // There is already one pooled.
+            //Emptied stacks are kept so StoreLength can reuse them.
             if (_lengthPool.TryGetValue(index, out stack) && stack.TryPop(out result))
             {
-                if (stack.Count == 0)
-                    _lengthPool.Remove(index);
-
                 result.Clear(networkManager);
             }
             // There is a larger writer pooled.
@@ -148,9 +146,6 @@ namespace FishNet.Serializing
                 writer = null;
                 return false;
             }
-
-            if (foundStack.Count == 0)
-                _lengthPool.Remove(foundIndex);
 
             return true;
         }

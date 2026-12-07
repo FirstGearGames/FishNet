@@ -486,8 +486,9 @@ namespace FishNet.Managing.Client
 
                 bool isPredictedSpawner = st.FastContains(SpawnType.IsPredictedSpawner);
 
-                //If found in spawn already.
-                if (Spawned.TryGetValue(objectId, out NetworkObject nob))
+                /* If found in spawn already. An object with a despawn still cached is
+                 * leaving, so its spawn is cached behind the despawn and applied in order. */
+                if (Spawned.TryGetValue(objectId, out NetworkObject nob) && !_objectCache.HasPendingDespawn(objectId))
                 {
                     /* If not server then extra checks must be done. Client should never
                      * receive spawn messages for already spawned objects, unless they locally

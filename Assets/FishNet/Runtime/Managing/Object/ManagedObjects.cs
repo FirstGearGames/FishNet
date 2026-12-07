@@ -96,9 +96,12 @@ namespace FishNet.Managing.Object
         /// </summary>
         protected void RemoveFromSpawnedCollectionAndInvoke(NetworkObject nob)
         {
-            // A late OnDestroy of an old instance must not unregister a newer instance that reused the ObjectId.
-            if (_spawned.TryGetValue(nob.ObjectId, out NetworkObject current) && current == nob && _spawned.Remove(nob.ObjectId))
-                OnSpawnedRemove?.Invoke(nob.ObjectId, nob);
+            //A late OnDestroy from a despawned instance must not remove a newer instance spawned under the same id.
+            if (!_spawned.TryGetValueIL2CPP(nob.ObjectId, out NetworkObject current) || !ReferenceEquals(current, nob))
+                return;
+
+            _spawned.Remove(nob.ObjectId);
+            OnSpawnedRemove?.Invoke(nob.ObjectId, nob);
         }
 
         /// <summary>

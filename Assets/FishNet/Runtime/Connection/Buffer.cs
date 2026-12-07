@@ -210,9 +210,9 @@ namespace FishNet.Connection
              * something went wrong. Nothing should call this method
              * directly except the TransportManager, which will automatically
              * split packets that exceed MTU into reliable ordered. */
-            if (segment.Count > _maximumTransportUnit)
+            if (segment.Count > _maximumTransportUnit - _reserve)
             {
-                _networkManager.LogError($"Segment is length of {segment.Count} while MTU is {_maximumTransportUnit}. Packet was not split properly and will not be sent.");
+                _networkManager.LogError($"Segment is length of {segment.Count} while the maximum is {_maximumTransportUnit - _reserve}. Packet was not split properly and will not be sent.");
                 return;
             }
 

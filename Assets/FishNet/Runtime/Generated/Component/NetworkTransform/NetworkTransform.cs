@@ -1679,7 +1679,7 @@ namespace FishNet.Component.Transforming
                     if (rate == -1f)
                         t.localRotation = td.Rotation;
                     else
-                        t.localRotation = Quaternion.RotateTowards(t.localRotation, td.Rotation, rate * delta);
+                        t.localRotation = t.localRotation.RotateTowardsPrecise(td.Rotation, rate * delta);
                 }
 
                 //Scale.
@@ -1862,7 +1862,7 @@ namespace FishNet.Component.Transforming
                  * for statistics tracking but to keep the code more simple
                  * we won't be doing that. Server out however still is tracked,
                  * which is generally considered more important data. */
-                if (IsServerInitialized)
+                if (IsServerStarted)
                     return;
 
                 //Not client auth or not owner.
@@ -2248,8 +2248,10 @@ namespace FishNet.Component.Transforming
              * calculations may result as an invalid value. */
             bool LowDistance(float dist, bool rotation)
             {
+                /* Rotation is in degrees. A larger tolerance snapped every rotation slower than one
+                 * degree per update, which stepped slow turns once per tick. */
                 if (rotation)
-                    return dist < 1f;
+                    return dist < 0.0001f;
                 else
                     return dist < 0.0001f;
             }

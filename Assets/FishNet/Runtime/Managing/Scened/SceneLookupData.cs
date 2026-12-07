@@ -417,9 +417,9 @@ namespace FishNet.Managing.Scened
 
             Scene result = default;
 
-            // Lookup my handle, only in the process that runs the server. A pure client is sent the server's handles,
-            // which number another process's scenes and can match an unrelated local scene, so it looks up by name.
-            if (Handle != 0 && InstanceFinder.IsServerStarted)
+            /* Lookup my handle, except on a pure client. Every lookup a client makes carries the server's handles, which number the
+             * server process's scenes and can match an unrelated local scene, such as the holder for moved objects. */
+            if (Handle != 0 && !InstanceFinder.IsClientOnlyStarted)
             {
                 result = SceneManager.GetScene(Handle);
                 if (result.GetRawHandle() != 0)

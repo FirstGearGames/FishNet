@@ -27,6 +27,8 @@ namespace FishNet.Object
         {
             // if (NetworkManager != null)
             NetworkManager.ClientManager.Objects.RemoveLinkIndexes(_rpcLinkIndexes);
+            //Links belong to this spawn only; a respawn under the same ObjectId reuses the same indexes.
+            _rpcLinkIndexes = null;
         }
     }
 }

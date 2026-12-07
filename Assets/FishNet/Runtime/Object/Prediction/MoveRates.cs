@@ -327,7 +327,7 @@ namespace FishNet.Object.Prediction
                         else if (rotRate == UNSET_VALUE) { }
                         else
                         {
-                            t.rotation = Quaternion.RotateTowards(t.rotation, rotGoal, rotRate * delta);
+                            t.rotation = t.rotation.RotateTowardsPrecise(rotGoal, rotRate * delta);
                         }
                     }
                 }
@@ -356,7 +356,7 @@ namespace FishNet.Object.Prediction
                         else if (rotRate == UNSET_VALUE) { }
                         else
                         {
-                            t.localRotation = Quaternion.RotateTowards(t.localRotation, rotGoal, rotRate * delta);
+                            t.localRotation = t.localRotation.RotateTowardsPrecise(rotGoal, rotRate * delta);
                         }
                     }
                 }

@@ -601,7 +601,7 @@ namespace FishNet.Managing.Transporting
             int segmentCount = segment.Count;
 
             //Splitting is not required.
-            if (segmentCount <= lowestMTU)
+            if (segmentCount <= lowestMTU - UNPACKED_TICK_LENGTH)
                 //0 indicates no split required.
                 return SPLIT_NOT_REQUIRED_VALUE;
 

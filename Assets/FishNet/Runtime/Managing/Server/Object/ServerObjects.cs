@@ -566,7 +566,7 @@ namespace FishNet.Managing.Server
                     return;
 
                 // Since server is not started then run TrySpawn for client, given this is a client trying to predicted spawn.
-                if (!networkObject.PredictedSpawn.OnTrySpawnClient())
+                if (!networkObject.PredictedSpawn.OnTrySpawnClient(ownerConnection))
                     return;
 
                 predictedSpawn = true;

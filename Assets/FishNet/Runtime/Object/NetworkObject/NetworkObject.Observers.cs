@@ -251,16 +251,13 @@ namespace FishNet.Object
         /// <param name = "connection"></param>
         internal bool RemoveObserver(NetworkConnection connection)
         {
-            RemoveObserverLevelOfDetail(connection);
-
-            int startCount = Observers.Count;
-
             bool removed = Observers.Remove(connection);
 
             //Like with clear, remove before calling ObserversActiveChange.
             RemoveObserverLevelOfDetail(connection);
             
-            if (removed && startCount == 0)
+            //Mirrors AddObserver: notify when the last observer leaves (1 -> 0).
+            if (removed && Observers.Count == 0)
                 ObserversActiveChanged();
 
             return removed;
