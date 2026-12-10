@@ -1,0 +1,45 @@
+Fish-Networking (FishNet)
+Copyright 2021-2026 First Gear Games
+
+This product is Fish-Networking, networking for the Unity engine, originally
+developed by First Gear Games.
+
+Original source: https://github.com/FirstGearGames/FishNet
+Documentation:   https://fish-networking.gitbook.io/docs/
+
+Licensed under the Apache License, Version 2.0. See LICENSE.md.
+
+Under section 4(d) of the Apache License, Version 2.0, this NOTICE file must
+be included in any redistribution of this software or of a work derived from
+it, including forks, and its attribution must be displayed in at least one of
+the places that section describes.
+
+-------------------------------------------------------------------------------
+Third-party components
+-------------------------------------------------------------------------------
+
+This product includes software developed by third parties, each under its own
+license. Full license texts are in "THIRD PARTY NOTICE.md" and in the LICENSE
+file inside each component's folder.
+
+- GameKit (MIT)
+  Copyright (c) First Gear Games
+  FishNet/Runtime/Plugins/GameKit
+
+- LiteNetLib (MIT)
+  Copyright (c) 2020 Ruslan Pyrch
+  FishNet/Runtime/Transporting/Transports/Tugboat/LiteNetLib
+
+- Mono.Cecil (MIT)
+  Copyright (c) 2008-2015 Jb Evain
+  Copyright (c) 2008-2011 Novell, Inc.
+  FishNet/CodeGenerating/cecil-0.11.4
+
+- CodeGen helpers (MIT)
+  Copyright (c) 2015 Unity Technologies
+  Copyright (c) 2019 vis2k, Paul and Contributors
+  FishNet/CodeGenerating/Helpers
+
+- CodeAnalysis (MIT)
+  Copyright (c) 2022 Abdelfattah-Radwan
+  FishNet/Runtime/Plugins/CodeAnalysis

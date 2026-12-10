@@ -6,7 +6,7 @@
   "unity": "2021.3",
   "documentationUrl": "https://fish-networking.gitbook.io/docs/",
   "licensesUrl": "https://github.com/FirstGearGames/FishNet/blob/main/LICENSE.md",
-  "license": "See LICENSE.txt file",
+  "license": "Apache-2.0",
   "keywords": [
     "FishNetworking",
     "Networking",

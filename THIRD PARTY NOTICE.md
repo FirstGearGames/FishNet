@@ -3,7 +3,7 @@ This package contains third-party software components governed by the license(s)
 Component Name: LiteNetLib
 License Type: MIT
 Copyright (c) 2020 Ruslan Pyrch
-Copyright (c) 2021, Benjamin Berwick of FirstGearGames LLC, registered 2018, North Carolina.
+Copyright (c) 2021, First Gear Games
 
 Paths:	FishNet\Runtime\Transporting\Transports\Tugboat\LiteNetLib
 
@@ -31,7 +31,7 @@ Component Name: CodeGen Helpers(extensions).
 License Type: MIT
 Copyright (c) 2015, Unity Technologies
 Copyright (c) 2019, vis2k, Paul and Contributors
-Copyright (c) 2021, Benjamin Berwick of FirstGearGames LLC, registered 2018, North Carolina.
+Copyright (c) 2021, First Gear Games
 
 Paths:	FishNet/CodeGenerating/Helpers/
 
