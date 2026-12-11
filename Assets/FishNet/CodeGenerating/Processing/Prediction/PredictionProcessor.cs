@@ -480,28 +480,23 @@ namespace FishNet.CodeGenerating.Processing
             MethodDefinition injectionMethodDef = typeDef.GetMethod(NetworkBehaviourProcessor.NETWORKINITIALIZE_EARLY_INTERNAL_NAME);
             ILProcessor processor = injectionMethodDef.Body.GetILProcessor();
 
-            GenericInstanceType git;
-
             //ReplicateQueue.
-            git = gh.GetGenericType(typeof(ReplicateDataContainer<>), replicateDataTr);
-            Generate(predictionFields.ReplicatesQueue, gh.GetGenericBasicQueue(git), isRingBuffer: false);
+            Generate(predictionFields.ReplicatesQueue, gh.GetGenericType(typeof(ReplicatesQueue<>), replicateDataTr), isRingBuffer: false);
 
             //ReplicatesHistory buffer.
-            git = gh.GetGenericType(typeof(ReplicateDataContainer<>), replicateDataTr);
-            Generate(predictionFields.ReplicatesHistory, gh.GetGenericRingBuffer(git), isRingBuffer: true);
+            Generate(predictionFields.ReplicatesHistory, gh.GetGenericType(typeof(ReplicatesHistory<>), replicateDataTr), isRingBuffer: true);
 
             //LocalReconcile buffer.
-            git = gh.GetGenericType(typeof(LocalReconcile<>), reconcileDataTr);
-            Generate(predictionFields.LocalReconciles, gh.GetGenericRingBuffer(git), isRingBuffer: true);
+            Generate(predictionFields.LocalReconciles, gh.GetGenericType(typeof(ReconcilesHistory<>), reconcileDataTr), isRingBuffer: true);
 
             void Generate(FieldReference fr, GenericInstanceType lGit, bool isRingBuffer)
             {
+                TypeDefinition collectionTd = lGit.CachedResolve(Session);
                 MethodDefinition ctorMd;
                 if (isRingBuffer)
-                    //ctorMd = base.GetClass<GeneralHelper>().RingBuffer_TypeRef.CachedResolve(base.Session).GetDefaultConstructor(base.Session);
-                    ctorMd = GetClass<GeneralHelper>().RingBuffer_TypeRef.CachedResolve(Session).GetConstructor(Session, 1);
+                    ctorMd = collectionTd.GetConstructor(Session, 1);
                 else
-                    ctorMd = GetClass<GeneralHelper>().List_TypeRef.CachedResolve(Session).GetDefaultConstructor(Session);
+                    ctorMd = collectionTd.GetDefaultConstructor(Session);
 
                 MethodReference ctorMr = ctorMd.MakeHostInstanceGeneric(Session, lGit);
 
@@ -575,19 +570,21 @@ namespace FishNet.CodeGenerating.Processing
             FieldDefinition reconcileUserLogicDelegateFd = new($"_reconcileULDelegate___{reconcileMd.Name}", FieldAttributes.Private, git);
             typeDef.Fields.Add(reconcileUserLogicDelegateFd);
 
+            /* Collection fields use FishNet types so this assembly holds no closed GameKit generics.
+             * See PredictionCollections.cs for why. */
             //Replicates history.
-            git = gh.GetGenericType(typeof(ReplicateDataContainer<>), replicateDataTr);
-            FieldDefinition replicatesHistoryFd = new($"_replicatesHistory___{replicateMd.Name}", FieldAttributes.Private, gh.GetGenericRingBuffer(git));
+            git = gh.GetGenericType(typeof(ReplicatesHistory<>), replicateDataTr);
+            FieldDefinition replicatesHistoryFd = new($"_replicatesHistory___{replicateMd.Name}", FieldAttributes.Private, git);
             typeDef.Fields.Add(replicatesHistoryFd);
 
             //Replicates queue.
-            git = gh.GetGenericType(typeof(ReplicateDataContainer<>), replicateDataTr);
-            FieldDefinition replicatesQueueFd = new($"_replicatesQueue___{replicateMd.Name}", FieldAttributes.Private, gh.GetGenericBasicQueue(git));
+            git = gh.GetGenericType(typeof(ReplicatesQueue<>), replicateDataTr);
+            FieldDefinition replicatesQueueFd = new($"_replicatesQueue___{replicateMd.Name}", FieldAttributes.Private, git);
             typeDef.Fields.Add(replicatesQueueFd);
 
             //Local reconciles.
-            git = gh.GetGenericType(typeof(LocalReconcile<>), reconcileDataTr);
-            FieldDefinition localReconcilesFd = new($"_reconcilesHistory___{reconcileMd.Name}", FieldAttributes.Private, gh.GetGenericRingBuffer(git));
+            git = gh.GetGenericType(typeof(ReconcilesHistory<>), reconcileDataTr);
+            FieldDefinition localReconcilesFd = new($"_reconcilesHistory___{reconcileMd.Name}", FieldAttributes.Private, git);
             typeDef.Fields.Add(localReconcilesFd);
 
             //Used for delta reconcile.
