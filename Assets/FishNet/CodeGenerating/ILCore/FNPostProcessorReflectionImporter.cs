@@ -11,7 +11,8 @@ namespace FishNet.CodeGenerating.ILCore
 
         public FNPostProcessorReflectionImporter(ModuleDefinition module) : base(module)
         {
-            m_CorrectCorlib = module.AssemblyReferences.FirstOrDefault(a => a.Name == "mscorlib" || a.Name == "netstandard" || a.Name == k_SystemPrivateCoreLib);
+            // System.Runtime: assemblies compiled against .NET 5+ reference packs (Unity 7 / CoreCLR) use it as their corlib.
+            m_CorrectCorlib = module.AssemblyReferences.FirstOrDefault(a => a.Name == "mscorlib" || a.Name == "netstandard" || a.Name == "System.Runtime" || a.Name == k_SystemPrivateCoreLib);
         }
 
         public override AssemblyNameReference ImportReference(AssemblyName reference)
