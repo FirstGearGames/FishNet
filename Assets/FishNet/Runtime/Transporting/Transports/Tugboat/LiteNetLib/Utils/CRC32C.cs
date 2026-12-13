@@ -1,4 +1,4 @@
-﻿#if NETCOREAPP3_0_OR_GREATER || NETCOREAPP3_1 || NET5_0
+﻿#if NETCOREAPP3_0_OR_GREATER || NETCOREAPP3_1 || NET5_0 || NET5_0_OR_GREATER
 using System;
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics.X86;
@@ -18,7 +18,7 @@ namespace LiteNetLib.Utils
 
         static CRC32C()
         {
-#if NETCOREAPP3_0_OR_GREATER || NETCOREAPP3_1 || NET5_0
+#if NETCOREAPP3_0_OR_GREATER || NETCOREAPP3_1 || NET5_0 || NET5_0_OR_GREATER
             if (Sse42.IsSupported)
                 return;
 #endif
@@ -49,7 +49,7 @@ namespace LiteNetLib.Utils
         public static uint Compute(byte[] input, int offset, int length)
         {
             uint crcLocal = uint.MaxValue;
-#if NETCOREAPP3_0_OR_GREATER || NETCOREAPP3_1 || NET5_0
+#if NETCOREAPP3_0_OR_GREATER || NETCOREAPP3_1 || NET5_0 || NET5_0_OR_GREATER
             if (Sse42.IsSupported)
             {
                 var data = new ReadOnlySpan<byte>(input, offset, length);

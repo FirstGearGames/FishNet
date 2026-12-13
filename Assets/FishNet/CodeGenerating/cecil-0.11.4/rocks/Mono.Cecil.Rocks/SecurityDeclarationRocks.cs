@@ -8,7 +8,7 @@
 // Licensed under the MIT/X11 license.
 //
 
-#if !NET_CORE
+#if !NET_CORE && !NET5_0_OR_GREATER
 using System;
 using System.Security;
 using System.Security.Permissions;
