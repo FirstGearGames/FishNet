@@ -429,7 +429,7 @@ namespace LiteNetLib.Utils
             return obj;
         }
 
-#if LITENETLIB_SPANS || NETCOREAPP2_1_OR_GREATER || NETSTANDARD2_1_OR_GREATER || NETCOREAPP2_1 || NETCOREAPP3_1 || NET5_0 || NETSTANDARD2_1
+#if LITENETLIB_SPANS || NETCOREAPP2_1_OR_GREATER || NETSTANDARD2_1_OR_GREATER || NETCOREAPP2_1 || NETCOREAPP3_1 || NET5_0 || NETSTANDARD2_1 || NET5_0_OR_GREATER
         public ReadOnlySpan<byte> GetRemainingBytesSpan()
         {
             return new(_data, _position, _dataSize - _position);

@@ -21,6 +21,9 @@ namespace FishNet.CodeGenerating
             m_AssemblyReferences = compiledAssembly.References;
         }
 
+        /// <summary>Paths of the assemblies the compiled assembly references directly.</summary>
+        public IReadOnlyList<string> ReferencePaths => m_AssemblyReferences;
+
         public void Dispose() { }
         public AssemblyDefinition Resolve(AssemblyNameReference name) => Resolve(name, new(ReadingMode.Deferred));
 
